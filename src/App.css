@@ -1,0 +1,241 @@
+/* Premium Global Theme */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+}
+
+html,
+body,
+#root{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  background:#020617;
+  color:white;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-track{
+  background:#0f172a;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#334155;
+  border-radius:20px;
+}
+
+/* Glass Effect */
+
+.glass{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Gradient Cards */
+
+.gradient-card{
+  background:
+  linear-gradient(
+  135deg,
+  rgba(14,165,233,.25),
+  rgba(99,102,241,.15)
+  );
+}
+
+/* Dashboard Banner */
+
+.hero-banner{
+  background:
+  linear-gradient(
+  135deg,
+  #06b6d4,
+  #2563eb,
+  #7c3aed
+  );
+
+  border-radius:28px;
+  padding:40px;
+  color:white;
+}
+
+/* Stat Cards */
+
+.stat-card{
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:24px;
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-6px);
+  border-color:#38bdf8;
+}
+
+/* Buttons */
+
+.primary-btn{
+  background:
+  linear-gradient(
+  135deg,
+  #06b6d4,
+  #2563eb
+  );
+
+  border:none;
+  color:white;
+  font-weight:600;
+  padding:14px 24px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.primary-btn:hover{
+  transform:translateY(-2px);
+  opacity:.95;
+}
+
+.secondary-btn{
+  background:#111827;
+  color:white;
+  border:1px solid #334155;
+  border-radius:14px;
+  padding:14px 24px;
+  cursor:pointer;
+}
+
+/* Login Register */
+
+.auth-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+  radial-gradient(circle at top left,#0ea5e9,#020617);
+}
+
+.auth-card{
+  width:100%;
+  max-width:500px;
+
+  padding:40px;
+
+  border-radius:30px;
+
+  background:
+  rgba(15,23,42,.8);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.auth-input{
+  width:100%;
+  padding:16px;
+  border:none;
+  outline:none;
+
+  border-radius:14px;
+
+  background:#0f172a;
+  color:white;
+  margin-top:10px;
+}
+
+.auth-input::placeholder{
+  color:#94a3b8;
+}
+
+/* Sidebar */
+
+.sidebar{
+  width:280px;
+  background:#0f172a;
+  border-right:1px solid #1e293b;
+}
+
+.sidebar button{
+  transition:.25s;
+}
+
+.sidebar button:hover{
+  background:#1e293b;
+}
+
+/* Profile */
+
+.profile-card{
+  max-width:900px;
+  margin:auto;
+
+  padding:40px;
+
+  border-radius:30px;
+
+  background:
+  rgba(255,255,255,.05);
+
+  backdrop-filter:blur(18px);
+}
+
+.avatar{
+  width:90px;
+  height:90px;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(
+  135deg,
+  #06b6d4,
+  #2563eb
+  );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:36px;
+  font-weight:bold;
+}
+
+/* Notification */
+
+.notification{
+  background:#111827;
+  border:1px solid #334155;
+  border-radius:16px;
+  padding:16px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .sidebar{
+    width:90px;
+  }
+
+  .hero-banner{
+    padding:25px;
+  }
+
+}
