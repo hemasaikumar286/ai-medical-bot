@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { signOut } from "firebase/auth";
-
+import LanguageSwitcher
+from "./LanguageSwitcher";
 import {
   Bell,
   Search,
@@ -171,7 +172,7 @@ export default function Topbar({ setLoggedIn }) {
           )}
 
         </div>
-
+<LanguageSwitcher />
       </div>
 
     </div>

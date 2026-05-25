@@ -1,0 +1,9 @@
+{
+  "welcome": "Welcome Back",
+  "dashboard": "Dashboard",
+  "chat": "AI Chat",
+  "reports": "Reports",
+  "imageAnalysis": "Image Analysis",
+  "profile": "Profile",
+  "logout": "Logout"
+}

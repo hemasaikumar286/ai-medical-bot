@@ -1,0 +1,27 @@
+{
+  "welcome": "Welcome Back 👋",
+  "dashboard": "AI Healthcare Intelligence Dashboard",
+
+  "healthScore": "Health Score",
+  "reports": "Reports Analysed",
+  "images": "Images Processed",
+  "aiConsultations": "AI Consultations",
+
+  "quickActions": "Quick Actions",
+  "chat": "AI Chat",
+  "askQuestions": "Ask healthcare questions",
+  "uploadReports": "Upload PDF reports",
+  "uploadScans": "Upload medical scans",
+
+  "aiInsights": "AI Insights",
+  "insight1": "Cardiovascular health stable",
+  "insight2": "Blood pressure improving",
+  "insight3": "No major abnormalities detected",
+  "insight4": "Continue healthy lifestyle",
+
+  "recentActivity": "Recent Activity",
+  "pdfAnalyzed": "PDF Report Analysed",
+  "mriProcessed": "MRI Scan Processed",
+  "aiCompleted": "AI Consultation Completed",
+  "dashboardOpened": "Dashboard Accessed"
+}
