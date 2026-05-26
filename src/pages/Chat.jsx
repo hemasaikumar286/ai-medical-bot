@@ -21,7 +21,7 @@ export default function Chat() {
       {
         sender: "ai",
         text:
-          "👋 Welcome to MedAI Assistant. Ask me about symptoms, medicines, reports, health tips or medical information."
+          "👋 Welcome to MedAI Assistant. Ask me anything about health, reports, medicines, symptoms, fitness or wellness."
       }
     ]);
 
@@ -39,15 +39,17 @@ export default function Chat() {
 
     if (!input.trim()) return;
 
-    const userText = input;
+    const userMessage = {
+      sender: "user",
+      text: input
+    };
 
     setMessages(prev => [
       ...prev,
-      {
-        sender: "user",
-        text: userText
-      }
+      userMessage
     ]);
+
+    const prompt = input;
 
     setInput("");
 
@@ -56,17 +58,26 @@ export default function Chat() {
     try {
 
       const aiReply =
-        await askAI(userText);
+        await askAI(prompt);
+
+      console.log(
+        "AI REPLY:",
+        aiReply
+      );
 
       setMessages(prev => [
         ...prev,
         {
           sender: "ai",
-          text: aiReply
+          text:
+            aiReply ||
+            "No response received."
         }
       ]);
 
     } catch (error) {
+
+      console.error(error);
 
       setMessages(prev => [
         ...prev,
@@ -95,15 +106,15 @@ export default function Chat() {
 
   return (
 
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col">
+    <div className="h-screen flex flex-col bg-slate-950 text-white">
 
       {/* HEADER */}
 
-      <div className="border-b border-slate-800 p-6 flex items-center gap-3">
+      <div className="border-b border-slate-800 p-6 flex items-center gap-4">
 
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center">
 
-          <Sparkles size={22} />
+          <Sparkles size={26} />
 
         </div>
 
@@ -117,7 +128,7 @@ export default function Chat() {
 
           <p className="text-slate-400">
 
-            AI Powered Medical Chat
+            AI Powered Healthcare Chat
 
           </p>
 
@@ -125,7 +136,7 @@ export default function Chat() {
 
       </div>
 
-      {/* CHAT AREA */}
+      {/* MESSAGES */}
 
       <div className="flex-1 overflow-y-auto p-6 space-y-5">
 
@@ -141,7 +152,7 @@ export default function Chat() {
           >
 
             <div
-              className={`max-w-3xl rounded-3xl px-5 py-4 shadow-xl ${
+              className={`max-w-3xl px-5 py-4 rounded-3xl shadow-lg ${
                 msg.sender === "user"
                   ? "bg-gradient-to-r from-cyan-500 to-blue-600"
                   : "bg-slate-900 border border-slate-800"
@@ -188,15 +199,15 @@ export default function Chat() {
 
               <div className="flex gap-2">
 
-                <span className="animate-bounce">
+                <span className="animate-pulse">
                   ●
                 </span>
 
-                <span className="animate-bounce delay-150">
+                <span className="animate-pulse">
                   ●
                 </span>
 
-                <span className="animate-bounce delay-300">
+                <span className="animate-pulse">
                   ●
                 </span>
 
@@ -212,19 +223,23 @@ export default function Chat() {
 
       </div>
 
-      {/* INPUT */}
+      {/* INPUT AREA */}
 
       <div className="border-t border-slate-800 p-5">
 
-        <div className="max-w-6xl mx-auto flex gap-3">
+        <div className="flex gap-3">
 
           <input
             value={input}
-            onChange={(e) =>
-              setInput(e.target.value)
+            onChange={(e)=>
+              setInput(
+                e.target.value
+              )
             }
-            onKeyDown={handleKeyDown}
-            placeholder="Ask any medical question..."
+            onKeyDown={
+              handleKeyDown
+            }
+            placeholder="Ask a medical question..."
             className="flex-1 bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4 outline-none focus:border-cyan-500"
           />
 
