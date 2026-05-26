@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-import { askAI } from "../services/openrouter";
+import { askAI } from "../api/openrouter";
 
 import {
   Send,
