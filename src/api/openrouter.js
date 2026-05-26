@@ -1,6 +1,5 @@
 const API_KEY =
-  import.meta.env
-    .VITE_OPENROUTER_API_KEY;
+  import.meta.env.VITE_OPENROUTER_API_KEY;
 
 export async function askAI(message) {
 
@@ -12,33 +11,32 @@ export async function askAI(message) {
         method: "POST",
 
         headers: {
-
-          "Authorization":
-            `Bearer ${API_KEY}`,
-
-          "Content-Type":
-            "application/json",
+          Authorization: `Bearer ${API_KEY}`,
+          "Content-Type": "application/json",
 
           "HTTP-Referer":
-            "http://localhost:5173",
+            window.location.origin,
 
           "X-Title":
             "AI Medical Bot",
         },
 
         body: JSON.stringify({
-
-          model:
-            "openrouter/auto",
+          model: "openai/gpt-5-nano",
 
           messages: [
             {
-              role: "user",
-              content: message,
+              role: "system",
+              content:
+                "You are a helpful AI medical assistant. Explain medical concepts clearly but do not diagnose serious conditions."
             },
+            {
+              role: "user",
+              content: message
+            }
           ],
 
-          max_tokens: 300,
+          max_tokens: 500,
         }),
       }
     );
@@ -47,41 +45,31 @@ export async function askAI(message) {
       await response.json();
 
     console.log(
-      "AI RESPONSE:",
+      "FULL AI RESPONSE:",
       data
     );
 
-    // HANDLE ERRORS
-    if (data.error) {
+    if (!response.ok) {
 
       return (
-        "AI Error: " +
-        data.error.message
+        "API Error: " +
+        (data.error?.message ||
+         "Unknown error")
       );
     }
 
-    // HANDLE EMPTY RESPONSE
-    if (
-      !data.choices ||
-      !data.choices[0]
-    ) {
+    const aiText =
+      data?.choices?.[0]?.message?.content ||
+      data?.choices?.[0]?.text ||
+      data?.choices?.[0]?.content ||
+      "No response received";
 
-      return (
-        "No AI response received"
-      );
-    }
-
-    return data
-      .choices[0]
-      .message
-      .content;
+    return aiText;
 
   } catch (error) {
 
-    console.log(error);
+    console.error(error);
 
-    return (
-      "Failed to connect AI"
-    );
+    return "Failed to connect AI";
   }
 }

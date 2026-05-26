@@ -1,159 +1,247 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
-import { db } from "../firebase";
+import { askAI } from "../services/openrouter";
 
 import {
-  collection,
-  addDoc,
-} from "firebase/firestore";
+  Send,
+  Bot,
+  User,
+  Sparkles
+} from "lucide-react";
 
-import { askAI } from "../api/openrouter";
+export default function Chat() {
 
-function Chat() {
-
-  const [message, setMessage] =
-    useState("");
-
-  const [response, setResponse] =
-    useState("");
+  const [input, setInput] = useState("");
 
   const [loading, setLoading] =
     useState(false);
 
-  const sendMessage = async () => {
+  const [messages, setMessages] =
+    useState([
+      {
+        sender: "ai",
+        text:
+          "👋 Welcome to MedAI Assistant. Ask me about symptoms, medicines, reports, health tips or medical information."
+      }
+    ]);
 
-    if (!message) return;
+  const bottomRef = useRef(null);
+
+  useEffect(() => {
+
+    bottomRef.current?.scrollIntoView({
+      behavior: "smooth"
+    });
+
+  }, [messages]);
+
+  const handleSend = async () => {
+
+    if (!input.trim()) return;
+
+    const userText = input;
+
+    setMessages(prev => [
+      ...prev,
+      {
+        sender: "user",
+        text: userText
+      }
+    ]);
+
+    setInput("");
 
     setLoading(true);
 
     try {
 
-      // GET REAL AI RESPONSE
       const aiReply =
-        await askAI(message);
+        await askAI(userText);
 
-      setResponse(aiReply);
-
-      // SAVE TO FIREBASE
-      await addDoc(
-        collection(db, "chats"),
+      setMessages(prev => [
+        ...prev,
         {
-          question: message,
-          answer: aiReply,
-          createdAt: new Date(),
+          sender: "ai",
+          text: aiReply
         }
-      );
-
-      setMessage("");
+      ]);
 
     } catch (error) {
 
-      console.log(error);
-
-      setResponse(
-        "AI request failed"
-      );
+      setMessages(prev => [
+        ...prev,
+        {
+          sender: "ai",
+          text:
+            "❌ Failed to get AI response."
+        }
+      ]);
 
     } finally {
 
       setLoading(false);
+
+    }
+  };
+
+  const handleKeyDown = (e) => {
+
+    if (e.key === "Enter") {
+
+      handleSend();
+
     }
   };
 
   return (
 
-    <div
-      style={{
-        background: "#0f172a",
-        minHeight: "100vh",
-        color: "white",
-        padding: "40px",
-        fontFamily: "sans-serif",
-      }}
-    >
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col">
 
-      <h1
-        style={{
-          fontSize: "42px",
-          marginBottom: "30px",
-          color: "#06b6d4",
-        }}
-      >
-        AI Medical Assistant
-      </h1>
+      {/* HEADER */}
 
-      <textarea
-        value={message}
-        onChange={(e) =>
-          setMessage(e.target.value)
-        }
-        placeholder="Ask medical question..."
-        style={{
-          width: "100%",
-          height: "140px",
-          padding: "20px",
-          borderRadius: "20px",
-          background: "#1e293b",
-          color: "white",
-          border: "1px solid #334155",
-          fontSize: "18px",
-          outline: "none",
-        }}
-      />
+      <div className="border-b border-slate-800 p-6 flex items-center gap-3">
 
-      <button
-        onClick={sendMessage}
-        disabled={loading}
-        style={{
-          marginTop: "20px",
-          padding: "15px 40px",
-          borderRadius: "15px",
-          background: "#06b6d4",
-          border: "none",
-          color: "white",
-          fontSize: "18px",
-          cursor: "pointer",
-        }}
-      >
-        {loading
-          ? "Thinking..."
-          : "Ask AI"}
-      </button>
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center">
 
-      <div
-        style={{
-          marginTop: "40px",
-          background: "#1e293b",
-          padding: "30px",
-          borderRadius: "20px",
-          border: "1px solid #334155",
-        }}
-      >
+          <Sparkles size={22} />
 
-        <h2
-          style={{
-            marginBottom: "20px",
-            color: "#06b6d4",
-          }}
-        >
-          AI Response
-        </h2>
+        </div>
 
-        <p
-          style={{
-            lineHeight: "1.8",
-            fontSize: "17px",
-            color: "#e2e8f0",
-            whiteSpace: "pre-wrap",
-          }}
-        >
-          {response}
-        </p>
+        <div>
+
+          <h1 className="text-2xl font-bold">
+
+            MedAI Assistant
+
+          </h1>
+
+          <p className="text-slate-400">
+
+            AI Powered Medical Chat
+
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* CHAT AREA */}
+
+      <div className="flex-1 overflow-y-auto p-6 space-y-5">
+
+        {messages.map((msg, index) => (
+
+          <div
+            key={index}
+            className={`flex ${
+              msg.sender === "user"
+                ? "justify-end"
+                : "justify-start"
+            }`}
+          >
+
+            <div
+              className={`max-w-3xl rounded-3xl px-5 py-4 shadow-xl ${
+                msg.sender === "user"
+                  ? "bg-gradient-to-r from-cyan-500 to-blue-600"
+                  : "bg-slate-900 border border-slate-800"
+              }`}
+            >
+
+              <div className="flex gap-3">
+
+                {msg.sender === "ai" ? (
+
+                  <Bot
+                    size={22}
+                    className="mt-1 text-cyan-400"
+                  />
+
+                ) : (
+
+                  <User
+                    size={22}
+                    className="mt-1"
+                  />
+
+                )}
+
+                <div className="whitespace-pre-wrap leading-relaxed">
+
+                  {msg.text}
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        ))}
+
+        {loading && (
+
+          <div className="flex justify-start">
+
+            <div className="bg-slate-900 border border-slate-800 rounded-3xl px-5 py-4">
+
+              <div className="flex gap-2">
+
+                <span className="animate-bounce">
+                  ●
+                </span>
+
+                <span className="animate-bounce delay-150">
+                  ●
+                </span>
+
+                <span className="animate-bounce delay-300">
+                  ●
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        )}
+
+        <div ref={bottomRef}></div>
+
+      </div>
+
+      {/* INPUT */}
+
+      <div className="border-t border-slate-800 p-5">
+
+        <div className="max-w-6xl mx-auto flex gap-3">
+
+          <input
+            value={input}
+            onChange={(e) =>
+              setInput(e.target.value)
+            }
+            onKeyDown={handleKeyDown}
+            placeholder="Ask any medical question..."
+            className="flex-1 bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4 outline-none focus:border-cyan-500"
+          />
+
+          <button
+            onClick={handleSend}
+            disabled={loading}
+            className="px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-105 transition-all"
+          >
+
+            <Send size={20} />
+
+          </button>
+
+        </div>
 
       </div>
 
     </div>
   );
 }
-
-export default Chat;
